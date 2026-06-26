@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+
+  mysql:
+    image: mysql:8.0
+
+    container_name: mysql
+
+    restart: always
+
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: escola
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  node:
+
+    build: ./node
+
+    container_name: node
+
+    restart: always
+
+    ports:
+      - "3000:3000"
+
+    depends_on:
+      - mysql
